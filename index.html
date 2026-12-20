@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Расписание 4Л</title>
+<style>
+:root{--bg:#0f111a;--c:#191c2b;--cl:#22263a;--a:#6c5ce7;--g:#00e676;--y:#ffab00;--m:#8f96b2}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:var(--bg);color:#fff;padding:10px;display:flex;flex-direction:column;gap:8px;overflow-x:hidden}
+.sl{position:fixed;inset:0;pointer-events:none;z-index:9}
+.pt{position:absolute;top:-25px;opacity:.75;animation:fl linear infinite}
+@keyframes fl{0%{transform:translateY(-20px) rotate(0);opacity:0}15%,85%{opacity:.8}100%{transform:translateY(105vh) translateX(20px) rotate(360deg);opacity:0}}
+.hr{background:linear-gradient(135deg,#1e2235,#151826);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:11px 13px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.sr{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.bg{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;text-transform:uppercase;padding:3px 8px;border-radius:20px;background:rgba(108,92,231,.2);color:#a29bfe}
+.bg.lv{background:rgba(0,230,118,.15);color:var(--g)}
+.bg.bk{background:rgba(255,171,0,.15);color:var(--y)}
+.dt{width:6px;height:6px;border-radius:50%;background:currentColor;animation:ps 1.5s infinite}
+.ck{font-size:12px;font-weight:700;color:var(--m)}
+.hm{display:flex;align-items:center;gap:10px}
+.hi{width:40px;height:40px;border-radius:12px;background:var(--cl);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;animation:ft 3s ease-in-out infinite}
+.ht{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hs{font-size:11px;color:var(--m);display:flex;align-items:center;gap:5px;margin-top:2px}
+.cb{background:rgba(255,255,255,.1);color:#fff;padding:1px 6px;border-radius:5px;font-weight:700}
+.pw{margin-top:8px;background:rgba(255,255,255,.07);height:4px;border-radius:8px;overflow:hidden}
+.pb{height:100%;width:0;background:linear-gradient(90deg,#6c5ce7,#00e676);transition:width .5s}
+.ds{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.db{background:var(--c);border:1px solid rgba(255,255,255,.05);color:var(--m);border-radius:10px;padding:6px 0;font-size:12px;font-weight:700;position:relative}
+.db.ac{background:var(--a);color:#fff}
+.db.td::after{content:"";position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--g)}
+.ls{display:flex;flex-direction:column;gap:5px}
+.it{background:var(--c);border:1px solid rgba(255,255,255,.05);border-radius:12px;padding:7px 10px;display:flex;align-items:center;gap:9px}
+.it.nw{border-color:var(--g);background:linear-gradient(90deg,rgba(0,230,118,.12),var(--c))}
+.it.nx{border-color:rgba(255,171,0,.5)}
+.it.ps{opacity:.45}
+.li{width:32px;height:32px;border-radius:9px;background:var(--cl);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.lb{flex:1;min-width:0}
+.ln{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lt{font-size:10px;color:var(--m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lr{text-align:right;flex-shrink:0}
+.lm{font-size:11px;font-weight:700;color:#cfd5eb}
+.lc{font-size:10px;color:var(--m);font-weight:600}
+@keyframes ps{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes ft{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+</style>
+</head>
+<body>
+<div class="sl" id="sl"></div>
+<div class="hr">
+  <div class="sr"><div class="bg" id="bg"><span class="dt"></span><span id="st">...</span></div><div class="ck" id="ck">00:00</div></div>
+  <div class="hm"><div class="hi" id="hi">🎒</div><div style="flex:1;min-width:0"><div class="ht" id="ht">Расписание 4Л</div><div class="hs" id="hs"></div></div></div>
+  <div class="pw" id="pw"><div class="pb" id="pb"></div></div>
+</div>
+<div class="ds" id="ds"></div>
+<div class="ls" id="ls"></div>
+<script>
+const m=new Date().getMonth(),sl=document.getElementById("sl");
+if(m<5||m>7){
+  let s=m===11||m<2?["❄️","❅"]:m>7?["🍂","🍁"]:["🌸"],c=m>7&&m<11?8:9;
+  for(let i=0;i<c;i++){
+    let e=document.createElement("div");e.className="pt";e.textContent=s[i%s.length];
+    e.style.left=i*(100/c)+3+"%";e.style.fontSize=13+(i%4)+"px";
+    e.style.animationDuration=6+(i%5)+"s";e.style.animationDelay=-i+"s";sl.appendChild(e);
+  }
+}
+const ic=s=>{s=s.toLowerCase();return s.includes("рус")?"✍️":s.includes("мат")?"📐":s.includes("чте")?"📖":s.includes("анг")?"🇬🇧":s.includes("физ")?"⚽":s.includes("окр")?"🌍":s.includes("ров")?"💬":s.includes("орк")?"🕊️":s.includes("тру")?"✂️":s.includes("изо")?"🎨":s.includes("муз")?"🎵":"📚"};
+const D="Давлетшина О. В.",G="Иброхимов / Ленчик",S="Суслина С. Н.";
+const sc=[
+  [["08:00","08:40","Ров",D,"2108"],["08:50","09:30","Русский язык",D,"2108"],["09:45","10:25","Физкультура",S,"Большой 1"],["10:45","11:25","Математика",D,"2108"],["11:45","12:25","Литературное чтение",D,"2108"]],
+  [["08:00","08:40","Литературное чтение",D,"2108"],["08:50","09:30","Английский язык",G,"3304 / 2108"],["09:45","10:25","Математика",D,"2108"],["10:45","11:25","Русский язык",D,"2108"],["11:45","12:25","Физкультура",S,"Средний 1"]],
+  [["08:00","08:40","Литературное чтение",D,"2108"],["08:50","09:30","Русский язык",D,"2108"],["09:45","10:25","Математика",D,"2108"],["10:45","11:25","Окружающий мир",D,"2108"],["11:45","12:25","ИЗО",D,"2108"]],
+  [["08:00","08:40","Английский язык",G,"3304 / 2108"],["08:50","09:30","Русский язык",D,"2108"],["09:45","10:25","Окружающий мир",D,"2108"],["10:45","11:25","Литературное чтение",D,"2108"],["11:45","12:25","Труд (технология)",D,"2108"]],
+  [["08:00","08:40","Русский язык",D,"2108"],["08:50","09:30","Математика",D,"2108"],["09:45","10:25","ОРКиСЭ",D,"2108"],["10:45","11:25","Музыка","Уколова А. А.","2108"]]
+];
+const dn=["Пн","Вт","Ср","Чт","Пт"],fn=["понедельник","вторник","среду","четверг","пятницу"];
+const tm=t=>{let[h,m]=t.split(":").map(Number);return h*60+m},fc=c=>/^\d+$/.test(c)?"каб. "+c:c;
+let sd=(()=>{let d=new Date().getDay();return d===0||d===6?0:d-1})();
+function up(){
+  let n=new Date(),rd=n.getDay()-1,nm=n.getHours()*60+n.getMinutes(),ns=nm*60+n.getSeconds();
+  ck.textContent=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0");
+  ds.innerHTML="";
+  dn.forEach((x,i)=>{let b=document.createElement("button");b.className="db"+(i===sd?" ac":"")+(i===rd?" td":"");b.textContent=x;b.onclick=()=>{sd=i;up()};ds.appendChild(b)});
+  let ci=-1,ni=-1;
+  if(rd>=0&&rd<5){
+    let t=sc[rd];
+    for(let i=0;i<t.length;i++){if(nm>=tm(t[i][0])&&nm<tm(t[i][1])){ci=i;break}if(nm<tm(t[i][0])&&ni<0)ni=i}
+    if(ci>=0){
+      let[s,e,sb,tc,cb]=t[ci],ss=tm(s)*60,es=tm(e)*60;
+      bg.className="bg lv";st.textContent="Идёт урок · "+Math.ceil((es-ns)/60)+" мин";hi.textContent=ic(sb);ht.textContent=sb;
+      hs.innerHTML='<span class="cb">'+fc(cb)+'</span><span>'+(t[ci+1]?"Далее: "+t[ci+1][2]:"Последний урок")+'</span>';
+      pw.style.display="block";pb.style.width=((ns-ss)/(es-ss))*100+"%";
+    }else if(ni>=0){
+      let[s,e,sb,tc,cb]=t[ni],ss=tm(s)*60;
+      bg.className="bg bk";st.textContent=(ni?"Перемена · ":"До урока · ")+Math.ceil((ss-ns)/60)+" мин";hi.textContent=ic(sb);ht.textContent="След: "+sb;
+      hs.innerHTML='<span class="cb">'+fc(cb)+'</span><span>в '+s+'</span>';pw.style.display="block";
+      let pe=ni?tm(t[ni-1][1])*60:ss-1800;pb.style.width=Math.max(0,((ns-pe)/(ss-pe))*100)+"%";
+    }else{
+      let nx=(rd+1)%5;bg.className="bg";st.textContent="Уроки всё";hi.textContent="🎉";ht.textContent="На сегодня всё!";
+      hs.textContent="В "+fn[nx]+" к "+sc[nx][0][0]+" ("+sc[nx][0][2]+")";pw.style.display="none";
+    }
+  }else{
+    bg.className="bg";st.textContent="Выходной";hi.textContent="😎";ht.textContent="Отдыхаем!";
+    hs.textContent="В понедельник к "+sc[0][0][0]+" ("+sc[0][0][2]+")";pw.style.display="none";
+  }
+  ls.innerHTML="";
+  sc[sd].forEach((x,i)=>{
+    let[s,e,sb,tc,cb]=x,d=document.createElement("div"),cl=sd===rd?(i===ci?" nw":i===ni?" nx":nm>=tm(e)?" ps":""):"";
+    d.className="it"+cl;d.innerHTML='<div class="li">'+ic(sb)+'</div><div class="lb"><div class="ln">'+sb+'</div><div class="lt">'+tc+'</div></div><div class="lr"><div class="lm">'+s+'–'+e+'</div><div class="lc">'+fc(cb)+'</div></div>';
+    ls.appendChild(d);
+  });
+}
+up();setInterval(up,15000);
+</script>
+</body>
+</html>
